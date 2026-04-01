@@ -1,0 +1,217 @@
+.why-choose-us {
+  padding: 60px 2rem;
+  background: #0A1A3A;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated Background - Light Blue Accent */
+.why-choose-us::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 20% 30%, rgba(0,102,255,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header Styles */
+.why-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.why-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0,102,255,0.2);
+  backdrop-filter: blur(10px);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  color: #00CCFF;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(0,102,255,0.3);
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: white;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #0066FF, #00CCFF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.why-subtitle {
+  font-size: 1rem;
+  color: #B0B0C0;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Text-based Features Grid */
+.features-grid-text {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Individual Feature Item - Dark Theme */
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.8rem;
+  transition: all 0.3s ease;
+  border-left: 2px solid transparent;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+}
+
+.feature-item:hover {
+  border-left-color: #0066FF;
+  transform: translateX(5px);
+  background: rgba(0,102,255,0.15);
+  box-shadow: 0 4px 12px rgba(0,102,255,0.2);
+}
+
+/* Icon Styling - Dark Blue Background with White Icons */
+.feature-icon-text {
+  width: 42px;
+  height: 42px;
+  background: #0A1A3A;  /* Dark blue background */
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s;
+  border: 1px solid rgba(255,255,255,0.2);  /* Subtle white border */
+}
+
+.feature-icon-text svg {
+  color: white;  /* White icons */
+  width: 20px;
+  height: 20px;
+}
+
+.feature-item:hover .feature-icon-text {
+  transform: scale(1.05);
+  background: #0F2A4A;  /* Slightly lighter dark blue on hover */
+  border-color: rgba(0,102,255,0.5);
+  box-shadow: 0 4px 12px rgba(0,102,255,0.3);
+}
+
+/* Content Styling - White Text */
+.feature-content {
+  flex: 1;
+}
+
+.feature-content h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: white;
+  transition: color 0.3s;
+}
+
+.feature-item:hover .feature-content h3 {
+  color: #00CCFF;
+}
+
+.feature-content p {
+  font-size: 0.85rem;
+  color: #B0B0C0;
+  line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .why-choose-us {
+    padding: 40px 1rem;
+  }
+  
+  .section-title {
+    font-size: 1.6rem;
+  }
+  
+  .why-subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .why-header {
+    margin-bottom: 1.8rem;
+  }
+  
+  .features-grid-text {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .feature-item {
+    padding: 0.7rem;
+  }
+  
+  .feature-icon-text {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .feature-icon-text svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .feature-content h3 {
+    font-size: 0.9rem;
+  }
+  
+  .feature-content p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feature-item {
+  opacity: 0;
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.feature-item:nth-child(1) { animation-delay: 0.05s; }
+.feature-item:nth-child(2) { animation-delay: 0.1s; }
+.feature-item:nth-child(3) { animation-delay: 0.15s; }
+.feature-item:nth-child(4) { animation-delay: 0.2s; }
+.feature-item:nth-child(5) { animation-delay: 0.25s; }
+.feature-item:nth-child(6) { animation-delay: 0.3s; }
+.feature-item:nth-child(7) { animation-delay: 0.35s; }
+.feature-item:nth-child(8) { animation-delay: 0.4s; }
