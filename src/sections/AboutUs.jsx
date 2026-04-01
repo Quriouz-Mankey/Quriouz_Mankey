@@ -81,19 +81,38 @@ const AboutUs = () => {
     }, stepTime);
   };
 
+  // Start all animations
+  const startAnimations = () => {
+    if (!hasAnimated) {
+      setHasAnimated(true);
+      animateNumber(1, 1000, 2000, 'students');
+      animateNumber(1, 85, 1500, 'placement');
+      animateNumber(1, 20, 1800, 'trainers');
+      animateNumber(1, 1000, 1800, 'projects');
+    }
+  };
+
   // Start animation when section comes into view
   useEffect(() => {
+    // Check if we're on mobile and trigger immediately if needed
+    const isMobile = window.innerWidth <= 768;
+    
+    // Fallback: start animation after a short delay on mobile
+    if (isMobile) {
+      const timer = setTimeout(() => {
+        startAnimations();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+    
+    // Use Intersection Observer for desktop
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
-          animateNumber(1, 1000, 2000, 'students');
-          animateNumber(1, 85, 1500, 'placement');
-          animateNumber(1, 20, 1800, 'trainers');
-          animateNumber(1, 1000, 1800, 'projects');
+          startAnimations();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.1, rootMargin: "50px" } // Lower threshold and add margin
     );
 
     if (sectionRef.current) {
@@ -105,6 +124,25 @@ const AboutUs = () => {
         observer.unobserve(sectionRef.current);
       }
     };
+  }, [hasAnimated]);
+
+  // Also trigger on scroll for mobile
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!hasAnimated && sectionRef.current) {
+        const rect = sectionRef.current.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight - 100 && rect.bottom > 100;
+        if (isVisible) {
+          startAnimations();
+        }
+      }
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    // Trigger once on load
+    handleScroll();
+    
+    return () => window.removeEventListener('scroll', handleScroll);
   }, [hasAnimated]);
 
   // Function to scroll to contact section

@@ -24,6 +24,14 @@ const ContactSection = () => {
   const EMAILJS_AUTO_REPLY_ID = 'template_twr5x35';  // Your Auto-Reply Template ID
   const EMAILJS_PUBLIC_KEY = 'vcUNKTFrLZYD45z8o';         // Your Public Key
 
+  // WhatsApp Integration Function
+  const handleWhatsAppConsultation = () => {
+    const phoneNumber = "917207251404"; // Remove the + sign, keep only numbers
+    const message = "Hello Quriouz Mankey! I'm interested in booking a free career consultation. Could you please guide me?";
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -237,7 +245,10 @@ const ContactSection = () => {
                 </div>
               </div>
               
-              <button className="btn-cta-large">Book Free Consultation →</button>
+              {/* WhatsApp Button - Updated */}
+              <button className="btn-cta-large" onClick={handleWhatsAppConsultation}>
+                Book Free Consultation →
+              </button>
               
               <div className="contact-info">
                 <div className="info-item">

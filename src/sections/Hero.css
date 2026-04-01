@@ -8,7 +8,7 @@
   align-items: center;
 }
 
-/* Video Background - Full Width */
+/* Video Background - Perfect Centering on All Devices */
 .hero-video-background {
   position: absolute;
   top: 0;
@@ -27,7 +27,7 @@
   min-height: 100%;
   width: auto;
   height: auto;
-  transform: translateX(-50%) translateY(-50%);
+  transform: translate(-50%, -50%);
   object-fit: cover;
 }
 
@@ -278,7 +278,11 @@
   }
 }
 
-/* Responsive */
+/* ==================== */
+/* MOBILE FIX - VIDEO CENTERING */
+/* ==================== */
+
+/* For tablets and smaller devices */
 @media (max-width: 1024px) {
   .hero-container {
     padding-left: 15px;
@@ -295,9 +299,52 @@
   }
 }
 
+/* For mobile devices - FIXED VIDEO CENTERING */
 @media (max-width: 768px) {
   .hero {
     padding: 120px 1rem 60px;
+    min-height: 100vh;
+  }
+  
+  /* CRITICAL FIX: Video centering for mobile */
+  .hero-video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+  }
+  
+  /* Alternative: If video is landscape oriented, use this */
+  @media (orientation: portrait) {
+    .hero-video {
+      width: auto;
+      height: 100%;
+      min-width: 100%;
+      min-height: 100%;
+    }
+  }
+  
+  @media (orientation: landscape) {
+    .hero-video {
+      width: 100%;
+      height: auto;
+      min-width: 100%;
+      min-height: 100%;
+    }
   }
   
   .hero-container {
@@ -313,6 +360,12 @@
   
   .hero-title {
     text-align: center;
+    font-size: 2.2rem;
+  }
+  
+  .static-text,
+  .animated-word {
+    font-size: 2.2rem;
   }
   
   .animated-word-container {
@@ -321,6 +374,26 @@
   
   .hero-buttons {
     justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .dropdown-container {
+    width: 100%;
+  }
+  
+  .dropdown-container button {
+    width: 100%;
+  }
+  
+  .course-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 320px;
+    margin: 0;
   }
   
   .features-strip {
@@ -331,6 +404,11 @@
     justify-content: center;
     flex-wrap: wrap;
     width: 100%;
+    gap: 1rem;
+  }
+  
+  .stat-card {
+    justify-content: center;
   }
   
   .stat-divider {
@@ -339,19 +417,61 @@
   
   .hero-description {
     text-align: center;
+    font-size: 1rem;
+  }
+}
+
+/* For very small phones (portrait) */
+@media (max-width: 480px) and (orientation: portrait) {
+  .hero {
+    padding: 100px 0.8rem 50px;
   }
   
   .hero-title,
   .static-text,
   .animated-word {
-    font-size: 2.2rem;
+    font-size: 1.8rem;
   }
   
   .hero-description {
-    font-size: 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .btn-primary-glow,
+  .btn-play {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.9rem;
+  }
+  
+  /* Ensure video covers full screen on small phones */
+  .hero-video {
+    height: 100%;
+    width: auto;
   }
 }
 
+/* For landscape mode on mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 80px 1rem 40px;
+  }
+  
+  .hero-video {
+    width: 100%;
+    height: auto;
+  }
+  
+  .hero-content {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+  
+  .hero-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
 
 /* Dropdown Styles */
 .dropdown-container {
@@ -368,14 +488,13 @@
   border-radius: 16px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.2);
   min-width: 300px;
-  max-height: 220px; /* Height to show exactly 3 courses */
+  max-height: 220px;
   overflow-y: auto;
   overflow-x: hidden;
   z-index: 100;
   animation: dropdownFadeIn 0.3s ease;
 }
 
-/* Custom scrollbar for dropdown */
 .course-dropdown::-webkit-scrollbar {
   width: 6px;
 }
@@ -394,7 +513,6 @@
   background: #0F4A8A;
 }
 
-/* Firefox scrollbar */
 .course-dropdown {
   scrollbar-width: thin;
   scrollbar-color: #073068 #E5E7EB;
@@ -459,7 +577,6 @@
   opacity: 1;
   transform: scale(1.1);
 }
-
 
 /* Video Popup Modal Styles */
 .video-popup-overlay {
@@ -541,7 +658,6 @@
   transform: scale(1.05);
 }
 
-/* Fixed Video Popup Content - Proper Height */
 .video-popup-content {
   position: relative;
   width: 100%;
@@ -554,7 +670,6 @@
   overflow: auto;
 }
 
-/* For iframe (Google Drive videos) */
 .video-iframe {
   width: 100%;
   height: 70vh;
@@ -562,7 +677,6 @@
   display: block;
 }
 
-/* For video element (local videos) */
 .video-popup-content video {
   width: 100%;
   height: auto;
@@ -571,7 +685,6 @@
   display: block;
 }
 
-/* Responsive for tablets */
 @media (max-width: 1024px) {
   .video-iframe {
     height: 60vh;
@@ -582,7 +695,6 @@
   }
 }
 
-/* Responsive for mobile */
 @media (max-width: 768px) {
   .video-popup-container {
     width: 95%;
@@ -604,9 +716,17 @@
   .video-popup-content video {
     max-height: 50vh;
   }
+  
+  .course-dropdown {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 320px;
+  }
 }
 
-/* For very small screens */
 @media (max-width: 480px) {
   .video-iframe {
     height: 40vh;

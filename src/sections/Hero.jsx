@@ -25,10 +25,6 @@ const Hero = () => {
   const courses = [
     { name: "Python Full Stack With ML", videoUrl: pythonVideoUrl, isExternal: true },
     { name: "VLSI Design & Verification", videoUrl: "", isExternal: false, comingSoon: true },
-    // { name: "Java Full Stack Development", videoUrl: "", isExternal: false, comingSoon: true },
-    // { name: "Embedded Systems", videoUrl: "", isExternal: false, comingSoon: true },
-    // { name: "AI & Machine Learning", videoUrl: "", isExternal: false, comingSoon: true },
-    // { name: "Quantum Computing", videoUrl: "", isExternal: false, comingSoon: true }
   ];
   
   useEffect(() => {
@@ -52,7 +48,7 @@ const Hero = () => {
   const features = [
     { icon: Code, text: "Hands-on Coding", color: "#0066FF" },
     { icon: Brain, text: "AI & ML Focus", color: "#00CCFF" },
-    { icon: Cloud, text: "VLSI ", color: "#0066FF" },
+    { icon: Cloud, text: "VLSI", color: "#0066FF" },
     { icon: TrendingUp, text: "100% Placement", color: "#00CCFF" }
   ];
 
@@ -94,7 +90,7 @@ const Hero = () => {
           playsInline
           className="hero-video"
         >
-          <source src={heroVideo} type="video/mp4" />
+          <source src="/QM.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="hero-overlay-light"></div>
@@ -197,41 +193,41 @@ const Hero = () => {
         </div>
       </div>
 
-    {/* Video Popup Modal */}
-{showVideoPopup && selectedCourse && (
-  <div className="video-popup-overlay" onClick={closeVideoPopup}>
-    <div className="video-popup-container" onClick={(e) => e.stopPropagation()}>
-      <div className="video-popup-header">
-        <h3>{selectedCourse.name} - Demo Session</h3>
-        <button className="video-popup-close" onClick={closeVideoPopup}>
-          <X size={24} />
-        </button>
-      </div>
-      <div className="video-popup-content">
-        {selectedCourse.isExternal ? (
-          <iframe
-            src={selectedCourse.videoUrl}
-            title={`${selectedCourse.name} Demo`}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="video-iframe"
-          ></iframe>
-        ) : (
-          <video
-            src={selectedCourse.videoUrl}
-            controls
-            autoPlay
-            className="video-iframe"
-            controlsList="nodownload"
-          >
-            Your browser does not support the video tag.
-          </video>
-        )}
-      </div>
-    </div>
-  </div>
-)}
+      {/* Video Popup Modal */}
+      {showVideoPopup && selectedCourse && (
+        <div className="video-popup-overlay" onClick={closeVideoPopup}>
+          <div className="video-popup-container" onClick={(e) => e.stopPropagation()}>
+            <div className="video-popup-header">
+              <h3>{selectedCourse.name} - Demo Session</h3>
+              <button className="video-popup-close" onClick={closeVideoPopup}>
+                <X size={24} />
+              </button>
+            </div>
+            <div className="video-popup-content">
+              {selectedCourse.isExternal ? (
+                <iframe
+                  src={selectedCourse.videoUrl}
+                  title={`${selectedCourse.name} Demo`}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="video-iframe"
+                ></iframe>
+              ) : (
+                <video
+                  src={selectedCourse.videoUrl}
+                  controls
+                  autoPlay
+                  className="video-iframe"
+                  controlsList="nodownload"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

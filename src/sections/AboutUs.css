@@ -704,3 +704,28 @@
     font-size: 0.8rem;
   }
 }
+
+/* Ensure stats are visible on mobile */
+@media (max-width: 768px) {
+  .stat-value-about {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .stat-card-about {
+    padding: 1rem;
+    min-width: 150px;
+  }
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
