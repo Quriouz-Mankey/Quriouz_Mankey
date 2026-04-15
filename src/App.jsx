@@ -12,7 +12,7 @@ import Testimonials from './sections/Testimonials';
 import ContactSection from './sections/ContactSection';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
-import BatchPopup from './components/BatchPopUp'; 
+// import BatchPopup from './components/BatchPopUp'; 
 import './index.css';
 
 function App() {
