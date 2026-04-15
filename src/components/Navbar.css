@@ -1,4 +1,4 @@
-/* Navbar Drop Animation */
+/* ── Navbar Drop Animation ── */
 @keyframes navbarDropDown {
   0% {
     transform: translateY(-100%);
@@ -10,7 +10,7 @@
   }
 }
 
-/* Navbar Container */
+/* ── Navbar Container ── */
 .navbar {
   position: fixed;
   top: 0;
@@ -22,10 +22,11 @@
   animation: navbarDropDown 0.4s ease 0.2s both;
 }
 
-/* Top Row - Contact Info - Tighter */
+/* ── Top Row ── */
 .navbar-top {
   background: white;
   padding: 0.2rem 0;
+  border-bottom: 1px solid #F3F4F6;
 }
 
 .nav-container-top {
@@ -33,13 +34,47 @@
   margin: 0 auto;
   padding: 0 2rem;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
+/* ── Inline Announcement (left side of top bar) ── */
+.announcement-inline {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.announcement-track-inline {
+  display: inline-flex;
+  animation: scrollTextInline 30s linear infinite;
+}
+
+.announcement-track-inline:hover {
+  animation-play-state: paused;
+}
+
+.announcement-text-inline {
+  font-size: 0.85rem;  /* Increased from 0.65rem to 0.85rem */
+  color: #FF0000;
+  font-weight: 600;
+  padding-right: 5rem;
+  white-space: nowrap;
+}
+
+@keyframes scrollTextInline {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Contact Info (right side of top bar) ── */
 .contact-info-top {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.2rem;
+  flex-shrink: 0;
 }
 
 .contact-link-top {
@@ -50,6 +85,7 @@
   color: #6B7280;
   text-decoration: none;
   transition: color 0.3s;
+  white-space: nowrap;
 }
 
 .contact-link-top:hover {
@@ -62,12 +98,12 @@
   color: #0066FF;
 }
 
-/* Main Navbar - Fixed Height */
+/* ── Main Navbar ── */
 .navbar-main {
   background: white;
   padding: 0.2rem 0;
   border-top: 1px solid #F3F4F6;
-  height: 70px; /* Fixed height */
+  height: 70px;
   display: flex;
   align-items: center;
 }
@@ -82,7 +118,7 @@
   width: 100%;
 }
 
-/* Logo Styles - Large but contained in fixed height */
+/* ── Logo ── */
 .logo {
   display: flex;
   align-items: center;
@@ -96,32 +132,30 @@
   height: 90px;
   object-fit: contain;
   transition: all 0.3s ease;
-  margin-top: -10px; /* Pull logo up to fit in fixed navbar */
-  margin-bottom: -10px; /* Pull logo down to fit in fixed navbar */
+  margin-top: -10px;
+  margin-bottom: -10px;
 }
 
 .logo:hover .logo-image {
   transform: scale(1.05);
 }
 
-/* Quriouz Mankey Text - Bauer Bodoni Font, Dark Blue, No Hover */
 .logo-text {
   font-family: 'Bauer Bodoni', 'Bodoni Moda', 'Playfair Display', serif;
   font-size: 1.8rem;
   font-weight: 1000;
-  color: #073068;  /* Lighter dark blue */
+  color: #073068;
   letter-spacing: -0.3px;
   transition: none;
   line-height: 1;
 }
 
-/* No hover effect on text */
 .logo:hover .logo-text {
   color: #073068;
   transform: none;
 }
 
-/* Navigation Links */
+/* ── Navigation Links ── */
 .nav-links {
   display: flex;
   gap: 2rem;
@@ -159,7 +193,7 @@
   width: 100%;
 }
 
-/* Demo Button */
+/* ── Demo Button ── */
 .btn-demo {
   background: linear-gradient(135deg, #0066FF, #00CCFF);
   color: white;
@@ -175,17 +209,17 @@
 
 .btn-demo:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,102,255,0.3);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
 }
 
-/* Mobile Menu Button */
+/* ── Mobile Menu Button ── */
 .mobile-menu-btn {
   display: none;
   cursor: pointer;
   color: #1F2937;
 }
 
-/* Mobile Navigation */
+/* ── Mobile Navigation ── */
 .mobile-nav {
   display: none;
   flex-direction: column;
@@ -245,139 +279,83 @@
   font-weight: 600;
 }
 
-/* Responsive */
+/* ── Responsive: Tablet ── */
 @media (max-width: 1024px) {
   .nav-links {
     gap: 1.5rem;
   }
-  
+
   .logo-text {
     font-size: 1.5rem;
   }
-  
+
   .logo-image {
     width: 75px;
     height: 75px;
     margin-top: -5px;
     margin-bottom: -5px;
   }
-  
+
   .navbar-main {
     height: 65px;
   }
-  
-  .contact-link-top span {
-    font-size: 0.55rem;
+
+  .contact-info-top {
+    gap: 0.8rem;
   }
-  
+
+  .contact-link-top span {
+    font-size: 0.6rem;
+  }
+
   .btn-demo {
     padding: 0.4rem 1rem;
     font-size: 0.7rem;
   }
 }
 
+/* ── Responsive: Mobile ── */
 @media (max-width: 768px) {
   .navbar-top {
     display: none;
   }
-  
+
   .nav-links {
     display: none;
   }
-  
+
   .btn-demo {
     display: none;
   }
-  
+
   .mobile-menu-btn {
     display: block;
   }
-  
+
   .mobile-nav {
     display: flex;
   }
-  
+
   .logo-text {
     font-size: 1.2rem;
   }
-  
+
   .logo-image {
     width: 55px;
     height: 55px;
     margin-top: 0;
     margin-bottom: 0;
   }
-  
+
   .logo {
     gap: 0.5rem;
   }
-  
+
   .navbar-main {
     height: 60px;
   }
-  
+
   .nav-container {
     padding: 0 1rem;
-  }
-}
-
-/* Top Row - Contact Info */
-.navbar-top {
-  background: white;
-  padding: 0.2rem 0;
-  border-bottom: 1px solid #F3F4F6;
-}
-
-.nav-container-top {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.contact-info-top {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  flex-wrap: wrap;
-}
-
-.contact-link-top {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.7rem;
-  color: #6B7280;
-  text-decoration: none;
-  transition: color 0.3s;
-  white-space: nowrap;
-}
-
-.contact-link-top:hover {
-  color: #0066FF;
-}
-
-.contact-link-top svg {
-  width: 12px;
-  height: 12px;
-  color: #0066FF;
-}
-
-/* Responsive for tablet */
-@media (max-width: 1024px) {
-  .contact-info-top {
-    gap: 0.8rem;
-  }
-  
-  .contact-link-top span {
-    font-size: 0.6rem;
-  }
-}
-
-/* Responsive for mobile - hide top row */
-@media (max-width: 768px) {
-  .navbar-top {
-    display: none;
   }
 }

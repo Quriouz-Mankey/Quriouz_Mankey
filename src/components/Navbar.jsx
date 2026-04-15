@@ -38,10 +38,9 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', action: scrollToTop },
-    { name: 'About', id: 'about' }, 
+    { name: 'About', id: 'about' },
     { name: 'Courses', id: 'courses' },
     { name: 'Services', id: 'services' },
-    
     { name: 'Contact', id: 'contact' },
     { name: ' Job/Internship', action: handleCareersClick },
   ];
@@ -49,9 +48,24 @@ const Navbar = () => {
   return (
     <>
       <nav className="navbar">
-        {/* Top Row - Contact Info Only */}
+
+        {/* Top Row - Announcement (left) + Contact Info (right) */}
         <div className="navbar-top">
           <div className="nav-container-top">
+
+            {/* Left - Scrolling Announcement */}
+            <div className="announcement-inline">
+              <div className="announcement-track-inline">
+                <span className="announcement-text-inline">
+                  🎓 Quriouz Mankey launches a new batch of Python Full Stack Development with Machine Learning starting  4th May 2026 : Enroll Now  Limitied Seats only!
+                </span>
+                <span className="announcement-text-inline">
+                  🎓 Quriouz Mankey launches a new batch of Python Full Stack Development with Machine Learning starting 4th May 2026 : Enroll Now  Limitied Seats only!
+                </span>
+              </div>
+            </div>
+
+            {/* Right - Contact Info (untouched) */}
             <div className="contact-info-top">
               <a href="mailto:connect@quriouzmankey.com" className="contact-link-top">
                 <Mail size={14} />
@@ -66,6 +80,7 @@ const Navbar = () => {
                 <span>+91 72072 29296</span>
               </a>
             </div>
+
           </div>
         </div>
 
@@ -75,9 +90,9 @@ const Navbar = () => {
             {/* Left - Logo and Text */}
             <div className="logo" onClick={scrollToTop}>
               {!imageError ? (
-                <img 
-                  src={logo} 
-                  alt="Quriouz Mankey Logo" 
+                <img
+                  src={logo}
+                  alt="Quriouz Mankey Logo"
                   className="logo-image"
                   onError={() => {
                     console.log('Failed to load logo');
@@ -89,13 +104,13 @@ const Navbar = () => {
               )}
               <span className="logo-text">Quriouz Mankey</span>
             </div>
-            
+
             {/* Center - Navigation Links */}
             <ul className="nav-links">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <a 
-                    href={link.id ? `#${link.id}` : '#'} 
+                  <a
+                    href={link.id ? `#${link.id}` : '#'}
                     onClick={(e) => link.action ? link.action(e) : scrollToSection(e, link.id)}
                   >
                     {link.name}
@@ -103,28 +118,28 @@ const Navbar = () => {
                 </li>
               ))}
             </ul>
-            
+
             {/* Right - Demo Button */}
-            <button 
-              className="btn-demo" 
+            <button
+              className="btn-demo"
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Book Free Demo
             </button>
-            
+
             {/* Mobile Menu Button */}
             <div className="mobile-menu-btn" onClick={() => setIsOpen(!isOpen)}>
               {isOpen ? <X size={24} /> : <Menu size={24} />}
             </div>
           </div>
         </div>
-        
+
         {/* Mobile Navigation */}
         {isOpen && (
           <div className="mobile-nav">
             {navLinks.map((link) => (
-              <a 
-                key={link.name} 
+              <a
+                key={link.name}
                 href={link.id ? `#${link.id}` : '#'}
                 onClick={(e) => {
                   if (link.action) {
@@ -151,7 +166,7 @@ const Navbar = () => {
                 <span>+91 72072 29296</span>
               </a>
             </div>
-            <button 
+            <button
               className="btn-demo-mobile"
               onClick={() => {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });

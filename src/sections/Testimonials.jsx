@@ -37,7 +37,7 @@ const Testimonials = () => {
   const testimonials = [
     {
       name: "Haswitha Kenguva",
-      role: "Python Full Stack Developer at ARSA AI",
+      role: "Software Developer at Cyanous Software pvt ltd",
       text: "The attention to detail and innovative features have completely transformed our workflow. This is exactly what we've been looking for.",
       rating: 5,
       image: haswithaImg,
@@ -45,7 +45,7 @@ const Testimonials = () => {
     },
     {
       name: "Ashok",
-      role: "Software Engineer at Tynor",
+      role: "Software Engineer at iPrism Technologies",
       text: "The Python Full Stack course was amazing! The instructors are industry experts and the projects were real-world. Got placed immediately!",
       rating: 5,
       image: rahulImg,
@@ -53,7 +53,7 @@ const Testimonials = () => {
     },
     {
       name: "Gowthami",
-      role: "VLSI RISC-V Internship at MicroChip",
+      role: "Software Developer  at Wipro",
       text: "Best decision I made for my career. The mentorship and placement support are outstanding. Highly recommend Quriouz Mankey!",
       rating: 5,
       image: sriPriyaImg,
@@ -61,16 +61,16 @@ const Testimonials = () => {
     },
     {
       name: "Ganesh",
-      role: "VLSI RISC-V Internship at MicroChip",
-      text: "Best decision I made for my career. The mentorship and placement support are outstanding. Highly recommend Quriouz Mankey!",
-      rating: 5,
+     role: "VLSI RISC-V Internship at MicroChip",
+      text: "A fantastic experience that really boosted my career. The mentors are very supportive, and the placement help is impressive. Definitely recommend Quriouz Mankey!",
+     rating: 5,
       image: saiSriImg,
-      alt: "Ganesh - VLSI RISC-V Intern"
+      alt: "Ganesh - VLSI RISC-V  at MosChip Technologies"
     },
     {
       name: "Vivek",
-      role: "Software Engineer at Tynor",
-      text: "The Python Full Stack course was amazing! The instructors are industry experts and the projects were real-world. Got placed immediately!",
+      role: "Software Engineer at Melvault software solutions pvt ltd",
+      text:"Choosing this internship was one of the best career decisions I’ve made. The guidance and placement support are excellent. I strongly recommend Quriouz Mankey!",
       rating: 5,
       image: rahulKumarImg,
       alt: "Vivek - Software Engineer"
