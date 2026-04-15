@@ -1,6 +1,32 @@
+import { useEffect, useRef, useState } from 'react';
 import './Technologies.css';
 
+/* ──────────────────────────────────────────────
+   WordReveal — Prov Logic style per-word curtain
+   Each word clips up from below into view
+   ────────────────────────────────────────────── */
+const WordReveal = ({ text, isVisible, baseDelay = 0, stepDelay = 0.1, className = '' }) => {
+  const words = text.split(' ');
+  return (
+    <span className={`word-reveal-wrapper ${className}`} aria-label={text}>
+      {words.map((word, i) => (
+        <span key={i} className="word-clip">
+          <span
+            className={`word-inner ${isVisible ? 'reveal' : ''}`}
+            style={{ animationDelay: isVisible ? `${baseDelay + i * stepDelay}s` : '0s' }}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+};
+
 const Technologies = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
   const techs = [
     { name: "Python", icon: "🐍" },
     { name: "Java", icon: "☕" },
@@ -23,8 +49,26 @@ const Technologies = () => {
   // Duplicate for seamless infinite scroll
   const scrollingTechs = [...techs, ...techs, ...techs, ...techs];
 
+  // Heading text for animation
+  const headingText = "Powering the Future of Tech";
+
+  // Section visibility — triggers heading animation
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="technologies">
+    <section className="technologies" id="technologies" ref={sectionRef}>
       <div className="section-container">
         <div className="tech-badge">
           <span className="badge-star">✨</span>
@@ -33,9 +77,16 @@ const Technologies = () => {
         </div>
         
         <h2 className="section-title">
-         <span className="gradient-text">   Powering the Future of Tech</span>
+          <WordReveal
+            text={headingText}
+            isVisible={isVisible}
+            baseDelay={0}
+            stepDelay={0.1}
+            className="tech-title-darkblue"
+          />
         </h2>
-        <p className="section-subtitle">
+        
+        <p className={`section-subtitle ${isVisible ? 'subtitle-visible' : ''}`}>
           Our training programs leverage cutting-edge tools and industry-standard frameworks
         </p>
         

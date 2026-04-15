@@ -1,17 +1,36 @@
 import { useState, useEffect, useRef } from 'react';
 import './Testimonials.css';
 
-// Import your student images from assets
 import haswithaImg from '../assets/haswitha.jpeg';
 import rahulImg from '../assets/ashok.jpeg';
 import sriPriyaImg from '../assets/gowthami.jpeg';
 import saiSriImg from '../assets/ganesh.jpeg';
 import rahulKumarImg from '../assets/vivek.png';
 
-// If your images have different names, change the imports above accordingly
+const WordReveal = ({ text, isVisible, baseDelay = 0, stepDelay = 0.1, className = '' }) => {
+  const words = text.split(' ');
+  return (
+    <span className={`word-reveal-wrapper ${className}`} aria-label={text}>
+      {words.map((word, i) => (
+        <span key={i} className="word-clip">
+          <span
+            className={`word-inner ${isVisible ? 'reveal' : ''}`}
+            style={{ animationDelay: isVisible ? `${baseDelay + i * stepDelay}s` : '0s' }}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+};
 
 const Testimonials = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [visibleCards, setVisibleCards] = useState([]);
   const scrollContainerRef = useRef(null);
+  const sectionRef = useRef(null);
+  const cardRefs = useRef([]);
   const [isHovering, setIsHovering] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -46,7 +65,7 @@ const Testimonials = () => {
       text: "Best decision I made for my career. The mentorship and placement support are outstanding. Highly recommend Quriouz Mankey!",
       rating: 5,
       image: saiSriImg,
-      alt: "Ganesh- VLSI RISC-V Intern"
+      alt: "Ganesh - VLSI RISC-V Intern"
     },
     {
       name: "Vivek",
@@ -58,17 +77,48 @@ const Testimonials = () => {
     }
   ];
 
-  // Auto-scroll effect - smooth continuous scrolling
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const observers = [];
+    cardRefs.current.forEach((card, index) => {
+      if (!card) return;
+      const obs = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting) {
+            setTimeout(() => {
+              setVisibleCards(prev => [...new Set([...prev, index])]);
+            }, index * 100);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.2, rootMargin: '30px' }
+      );
+      obs.observe(card);
+      observers.push(obs);
+    });
+    return () => observers.forEach(o => o.disconnect());
+  }, []);
+
   useEffect(() => {
     let interval;
-    
     if (!isHovering) {
       interval = setInterval(() => {
         if (scrollContainerRef.current) {
           const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
-          const cardWidth = 340; // Card width + gap
-          
-          // If reached the end, reset to beginning
+          const cardWidth = 340;
           if (scrollLeft + clientWidth >= scrollWidth - 20) {
             scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
             setCurrentIndex(0);
@@ -80,14 +130,12 @@ const Testimonials = () => {
         }
       }, 3000);
     }
-    
     return () => clearInterval(interval);
   }, [isHovering]);
 
-  // Update active dot based on scroll position
   const handleScroll = () => {
     if (scrollContainerRef.current) {
-      const { scrollLeft, clientWidth } = scrollContainerRef.current;
+      const { scrollLeft } = scrollContainerRef.current;
       const cardWidth = 340;
       const newIndex = Math.round(scrollLeft / cardWidth);
       setCurrentIndex(Math.min(newIndex, testimonials.length - 1));
@@ -111,18 +159,39 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="testimonials">
+    <section className="testimonials" id="testimonials" ref={sectionRef}>
+
+      {/*
+        ── TOP CURVE ──
+        Section above (Pricing) is white (#ffffff).
+        Fill = white so it carves smoothly into this dark #0A1A3A section.
+      */}
+      <div className="testimonials-curve-top" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 90"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <path d="M0,60 C400,0 1040,90 1440,30 L1440,0 L0,0 Z" fill="#ffffff" />
+        </svg>
+      </div>
+
       <div className="section-container">
         <div className="testimonial-badge">
           <span>✶ Student Testimonials</span>
         </div>
-        
+
         <h2 className="section-title">
-          Student <span className="gradient-text">Success Stories</span>
+          <WordReveal
+            text="Student Success Stories"
+            isVisible={isVisible}
+            baseDelay={0}
+            stepDelay={0.08}
+            className="student-word"
+          />
         </h2>
-        
-        {/* Smooth Scrolling Container */}
-        <div 
+
+        <div
           className="testimonials-scroll"
           ref={scrollContainerRef}
           onMouseEnter={() => setIsHovering(true)}
@@ -130,10 +199,14 @@ const Testimonials = () => {
         >
           <div className="testimonials-track">
             {testimonials.map((testimonial, index) => (
-              <div key={index} className="testimonial-card">
+              <div
+                key={index}
+                className={`testimonial-card ${visibleCards.includes(index) ? 'card-visible' : ''}`}
+                ref={el => cardRefs.current[index] = el}
+              >
                 <div className="testimonial-profile">
-                  <img 
-                    src={testimonial.image} 
+                  <img
+                    src={testimonial.image}
                     alt={testimonial.alt}
                     className="profile-image"
                     onError={(e) => {
@@ -152,8 +225,7 @@ const Testimonials = () => {
             ))}
           </div>
         </div>
-        
-        {/* Dot Navigation */}
+
         <div className="scroll-dots">
           {testimonials.map((_, index) => (
             <button

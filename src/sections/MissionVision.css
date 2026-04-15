@@ -59,7 +59,7 @@
   margin: 0 auto;
 }
 
-/* Card Styles - White Theme */
+/* Card Styles - Hidden initially, animate from bottom */
 .mv-card {
   background: white;
   border-radius: 24px;
@@ -69,16 +69,28 @@
   border: 1px solid #E5E7EB;
   position: relative;
   overflow: hidden;
-  animation: fadeInUp 0.6s ease-out;
   box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  
+  /* Hidden state - positioned at bottom */
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1), 
+              transform 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
 }
 
-.mv-card:nth-child(1) {
-  animation-delay: 0.2s;
+/* Visible state - animate to original position */
+.mv-card.animate {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.mv-card:nth-child(2) {
-  animation-delay: 0.4s;
+/* Staggered animation delays */
+.mv-card.mission.animate {
+  transition-delay: 0.1s;
+}
+
+.mv-card.vision.animate {
+  transition-delay: 0.3s;
 }
 
 /* Glow Effect on Hover */
@@ -209,64 +221,6 @@
   border-top: 3px solid #00CCFF;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .mission-vision {
-    padding: 60px 1rem;
-  }
-  
-  .mv-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  
-  .mv-card {
-    padding: 1.8rem;
-  }
-  
-  .mv-card h3 {
-    font-size: 1.5rem;
-  }
-  
-  .mv-card p {
-    font-size: 0.9rem;
-  }
-  
-  .mv-icon {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 1rem;
-  }
-}
-
-/* Tablet View */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .mv-card {
-    padding: 2rem;
-  }
-  
-  .mv-card h3 {
-    font-size: 1.6rem;
-  }
-}
-
-/* Animation Keyframes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Hover Glow Effect */
-.mv-card {
-  position: relative;
-}
-
 /* Text Gradient Animation */
 .mv-card h3 {
   background-size: 200% auto;
@@ -302,15 +256,55 @@
   }
 }
 
-/* Scroll Animation */
-.mv-card {
-  opacity: 0;
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
 /* Custom Cursor Effect */
 .mv-card {
   cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mission-vision {
+    padding: 60px 1rem;
+  }
+  
+  .mv-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .mv-card {
+    padding: 1.8rem;
+  }
+  
+  .mv-card h3 {
+    font-size: 1.5rem;
+  }
+  
+  .mv-card p {
+    font-size: 0.9rem;
+  }
+  
+  .mv-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 1rem;
+  }
+  
+  /* Adjust animation for mobile */
+  .mv-card {
+    transform: translateY(40px);
+  }
+}
+
+/* Tablet View */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .mv-card {
+    padding: 2rem;
+  }
+  
+  .mv-card h3 {
+    font-size: 1.6rem;
+  }
 }
 
 /* Accessibility */
@@ -325,6 +319,11 @@
   
   .mv-card:hover {
     transform: none;
+  }
+  
+  .mv-card {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

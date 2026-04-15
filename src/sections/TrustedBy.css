@@ -1,10 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
 .trusted-by {
   padding: 60px 0;
-  background: white;
+  background: #f8f9fa;
   position: relative;
   overflow: hidden;
-  border-top: 1px solid #E5E7EB;
-  border-bottom: 1px solid #E5E7EB;
+  font-family: 'Nunito', sans-serif !important;
 }
 
 .section-container {
@@ -13,42 +14,107 @@
   padding: 0 2rem;
 }
 
-.trusted-title {
+/* Title */
+.trusted-title-wrapper {
   text-align: center;
-  color: #073068;
   margin-bottom: 3rem;
-  font-size: 1rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-weight: 600;
-  position: relative;
-  display: inline-block;
-  width: 100%;
 }
 
-/* Decorative lines */
+.trusted-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 800;
+  position: relative;
+  margin: 0;
+  color: #073068;
+  font-family: 'Nunito', sans-serif !important;
+}
+
+.letters-wrapper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  font-family: 'Nunito', sans-serif !important;
+  font-weight: 800;
+}
+
+.letter.space { min-width: 0.25rem; }
+
+.letter.animate {
+  opacity: 1;
+  transform: translateY(0);
+  animation: letterPop 0.4s cubic-bezier(0.34, 1.2, 0.64, 1) forwards;
+}
+
+@keyframes letterPop {
+  0%   { opacity: 0; transform: translateY(20px) scale(0.8); }
+  50%  { opacity: 0.8; transform: translateY(-5px) scale(1.1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.trusted-title .star-left,
+.trusted-title .star-right {
+  display: inline-block;
+  font-size: 1.2rem;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+.trusted-title .star-left  { margin-right: 0.5rem; }
+.trusted-title .star-right { margin-left: 0.5rem; }
+
+.trusted-title-wrapper .star-left.animate,
+.trusted-title-wrapper .star-right.animate {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .trusted-title::before,
 .trusted-title::after {
   content: '';
   position: absolute;
   top: 50%;
-  width: 50px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #073068, transparent);
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #073068, #1E3A8A, #073068, transparent);
+  transform: translateY(-50%) scaleX(0);
+  opacity: 0;
+  transition: all 0.5s ease-out;
 }
 
-.trusted-title::before {
-  left: -60px;
+.trusted-title-wrapper .trusted-title::before,
+.trusted-title-wrapper .trusted-title::after {
+  transform: translateY(-50%) scaleX(1);
+  opacity: 1;
 }
 
-.trusted-title::after {
-  right: -60px;
-}
+.trusted-title::before { left: -80px; transform-origin: left; }
+.trusted-title::after  { right: -80px; transform-origin: right; }
 
-/* Company Section */
+/* Company sections */
 .company-section {
   margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
 }
+
+.company-section.animate { opacity: 1; transform: translateY(0); }
+.company-section:first-of-type.animate { transition-delay: 0.5s; }
+.company-section:last-of-type.animate  { transition-delay: 0.6s; }
 
 .section-header {
   display: flex;
@@ -60,243 +126,95 @@
 
 .section-icon {
   font-size: 1.5rem;
-  animation: bounce 2s ease-in-out infinite;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
+.company-section.animate .section-icon:first-of-type { opacity: 1; transform: scale(1); transition-delay: 0.55s; }
+.company-section.animate .section-icon:last-of-type  { opacity: 1; transform: scale(1); transition-delay: 0.6s; }
 
 .section-heading {
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #073068;
   margin: 0;
   position: relative;
   padding-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease-out;
+  font-family: 'Nunito', sans-serif !important;
 }
+
+.company-section.animate .section-heading { opacity: 1; transform: translateY(0); transition-delay: 0.55s; }
 
 .section-heading::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) scaleX(0);
   width: 60px;
   height: 2px;
-  background: linear-gradient(90deg, #073068, #1E3A8A);
+  background: linear-gradient(90deg, #073068, #1E3A8A, #0066FF);
   border-radius: 2px;
+  transition: all 0.4s ease-out;
 }
 
-/* Logo Slider Container */
+.company-section.animate .section-heading::after { transform: translateX(-50%) scaleX(1); transition-delay: 0.65s; }
+
+/* Sliders */
 .logo-slider {
   overflow: hidden;
   position: relative;
   width: 100%;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 10%,
-    black 90%,
-    transparent
-  );
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-/* Track that holds all logos */
 .logo-slide-track {
   display: flex;
   width: fit-content;
-  animation: scroll 30s linear infinite;
+  animation: scroll 60s linear infinite;
 }
 
-/* Individual logo slide */
-.slide {
-  flex-shrink: 0;
-  padding: 0 2rem;
+.logo-slide-track.reverse {
+  animation: scrollReverse 55s linear infinite;
 }
 
-/* Text styling - Dark Blue and Dark Gray */
+.slide { flex-shrink: 0; padding: 0 2rem; }
+
 .company-name-text {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
   transition: all 0.3s ease;
   cursor: pointer;
+  font-family: 'Nunito', sans-serif !important;
 }
 
-.color-blue {
-  color: #073068;
-}
+.color-blue  { color: #073068; }
+.color-black { color: #1F2937; }
 
-.color-black {
-  color: #1F2937;
-}
-
-/* Hover effect - all become lighter blue */
 .slide:hover .company-name-text {
   color: #0066FF !important;
   transform: scale(1.05);
-  display: inline-block;
 }
 
-/* Scroll Animation */
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
+@keyframes scroll        { 0% { transform: translateX(0); }          100% { transform: translateX(-33.333%); } }
+@keyframes scrollReverse { 0% { transform: translateX(-33.333%); }   100% { transform: translateX(0); } }
 
-/* Pause on hover */
-.logo-slider:hover .logo-slide-track {
-  animation-play-state: paused;
-}
+.logo-slider:hover .logo-slide-track { animation-play-state: paused; }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .trusted-by {
-    padding: 40px 0;
-  }
-  
-  .trusted-title {
-    font-size: 0.8rem;
-    margin-bottom: 2rem;
-  }
-  
-  .trusted-title::before,
-  .trusted-title::after {
-    width: 30px;
-  }
-  
-  .trusted-title::before {
-    left: -40px;
-  }
-  
-  .trusted-title::after {
-    right: -40px;
-  }
-  
-  .section-header {
-    gap: 0.5rem;
-  }
-  
-  .section-icon {
-    font-size: 1.2rem;
-  }
-  
-  .section-heading {
-    font-size: 1rem;
-  }
-  
-  .slide {
-    padding: 0 1rem;
-  }
-  
-  .company-name-text {
-    font-size: 0.8rem;
-  }
-}
-
-.trusted-title {
-  text-align: center;
-  color: #073068;
-  margin-bottom: 3rem;
-  font-size: 1.3rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  font-weight: 800;
-  position: relative;
-  display: inline-block;
-  width: 100%;
-  background: linear-gradient(135deg, #073068, #1E3A8A, #0066FF);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-shadow: 0 2px 10px rgba(7,48,104,0.1);
-  animation: titleGlow 3s ease-in-out infinite;
-}
-
-/* Decorative lines */
-.trusted-title::before,
-.trusted-title::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #073068, #0066FF, #073068, transparent);
-  transform: translateY(-50%);
-}
-
-.trusted-title::before {
-  left: -80px;
-}
-
-.trusted-title::after {
-  right: -80px;
-}
-
-/* Add decorative stars around title */
-.trusted-title::before {
-  content: '✨';
-  position: absolute;
-  left: -100px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.2rem;
-  background: none;
-  -webkit-text-fill-color: #FFB800;
-  color: #FFB800;
-  width: auto;
-  height: auto;
-  animation: starRotate 2s ease-in-out infinite;
-}
-
-.trusted-title::after {
-  content: '✨';
-  position: absolute;
-  right: -100px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 1.2rem;
-  background: none;
-  -webkit-text-fill-color: #FFB800;
-  color: #FFB800;
-  width: auto;
-  height: auto;
-  animation: starRotate 2s ease-in-out infinite;
-}
-
-@keyframes titleGlow {
-  0%, 100% {
-    text-shadow: 0 2px 10px rgba(7,48,104,0.1);
-  }
-  50% {
-    text-shadow: 0 2px 20px rgba(7,48,104,0.3);
-  }
-}
-
-@keyframes starRotate {
-  0%, 100% {
-    transform: translateY(-50%) rotate(0deg) scale(1);
-    opacity: 0.7;
-  }
-  50% {
-    transform: translateY(-50%) rotate(15deg) scale(1.2);
-    opacity: 1;
-  }
+  .trusted-by { padding: 40px 0; }
+  .trusted-title { font-size: 0.9rem; }
+  .trusted-title::before { left: -50px; width: 30px; }
+  .trusted-title::after  { right: -50px; width: 30px; }
+  .section-heading { font-size: 1rem; }
+  .slide { padding: 0 1rem; }
+  .company-name-text { font-size: 0.8rem; }
+  .logo-slide-track { animation-duration: 80s; }
 }

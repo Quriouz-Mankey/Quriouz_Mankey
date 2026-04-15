@@ -3,7 +3,7 @@
   background: white;
   position: relative;
   overflow: hidden;
-  top:0;
+  top: 0;
 }
 
 /* Animated Background */
@@ -25,7 +25,64 @@
   z-index: 1;
 }
 
-/* Tech Badge - Dark Blue (Matching Services) */
+/* ─── Word Reveal Animation (Prov Logic Style) ─── */
+.word-reveal-wrapper {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.2em;
+}
+
+.word-clip {
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.2;
+  padding-bottom: 0.05em;
+  margin-bottom: 0.02em;
+}
+
+.word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+.word-inner.reveal {
+  animation: wordSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes wordSlideUp {
+  0%   { transform: translateY(110%); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(0%);   opacity: 1; }
+}
+
+/* Dark blue heading style */
+.tech-title-darkblue {
+  color: #073068 !important;
+  -webkit-text-fill-color: #073068 !important;
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+}
+
+/* Subtitle fade-in */
+.section-subtitle {
+  text-align: center;
+  color: #1E3A8A;
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease-out 0.4s, transform 0.7s ease-out 0.4s;
+}
+
+.section-subtitle.subtitle-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tech Badge - Dark Blue */
 .tech-badge {
   display: inline-flex;
   align-items: center;
@@ -48,6 +105,9 @@
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
 }
 
 /* Glow effect on hover */
@@ -134,25 +194,10 @@
   font-size: 2.5rem;
   font-weight: 800;
   margin-bottom: 1rem;
-  color: #0A1A3A;
-  top:0px;
+  font-family: 'Nunito', sans-serif;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #0A1A3A, #1E3A8A);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.section-subtitle {
-  text-align: center;
-  color: #1E3A8A;
-  font-size: 1.1rem;
-  margin-bottom: 3rem;
-}
-
-/* Horizontal Scrolling Slider - More Attractive */
+/* Horizontal Scrolling Slider */
 .tech-slider {
   overflow: hidden;
   position: relative;
@@ -174,7 +219,7 @@
   );
 }
 
-/* Track that holds all tech items - Smooth animation */
+/* Track that holds all tech items */
 .tech-track {
   display: flex;
   width: fit-content;
@@ -188,7 +233,7 @@
   animation-play-state: paused;
 }
 
-/* Individual Tech Item - Creative Design */
+/* Individual Tech Item */
 .tech-item {
   display: flex;
   flex-direction: column;
@@ -218,7 +263,7 @@
   opacity: 1;
 }
 
-/* Icon Wrapper with Creative Effects */
+/* Icon Wrapper */
 .tech-icon-wrapper {
   width: 80px;
   height: 80px;
@@ -239,7 +284,7 @@
   color: #0A1A3A;
 }
 
-/* Hover Effects - Creative */
+/* Hover Effects */
 .tech-item:hover .tech-icon-wrapper {
   transform: translateY(-8px) scale(1.05);
   background: linear-gradient(135deg, rgba(7,48,104,0.1), rgba(30,58,138,0.1));
@@ -251,7 +296,7 @@
   color: #073068;
 }
 
-/* Tech Name - Dark Blue */
+/* Tech Name */
 .tech-name {
   font-size: 0.9rem;
   font-weight: 600;
@@ -267,13 +312,25 @@
   transform: translateY(-2px);
 }
 
-/* Scroll Animation - Smooth and Continuous */
+/* Scroll Animation */
 @keyframes scrollTech {
   0% {
     transform: translateX(0);
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+/* Fade In Up Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -343,26 +400,3 @@
     font-size: 2.5rem;
   }
 }
-
-/* Animation Keyframes */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.tech-badge,
-.section-title,
-.section-subtitle {
-  opacity: 0;
-  animation: fadeInUp 0.6s ease-out forwards;
-}
-
-.tech-badge { animation-delay: 0.1s; }
-.section-title { animation-delay: 0.2s; }
-.section-subtitle { animation-delay: 0.3s; }

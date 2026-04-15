@@ -2,13 +2,38 @@ import { Target, Rocket, Heart, Users, Award, TrendingUp, Code, Calendar, Briefc
 import { useState, useEffect, useRef } from 'react';
 import './AboutUs.css';
 
-// Import profile images (place your images in src/assets/images/)
+// Import profile images
 import founderImg from '../assets/founder.jpeg';
 import directorImg from '../assets/co-founder1.jpeg';
 import businessHeadImg from '../assets/co-founder2.png';
 
-// If you don't have images yet, use placeholder images
-// You can replace these with your actual images later
+/* ──────────────────────────────────────────────
+   WordReveal — Prov Logic style per-word curtain
+   Each word is wrapped in a clip container so it
+   slides UP into view (not just fades).
+   ────────────────────────────────────────────── */
+const WordReveal = ({ text, isVisible, baseDelay = 0, stepDelay = 0.1, className = '', leftAlign = false }) => {
+  const words = text.split(' ');
+  return (
+    <span
+      className={`word-reveal-wrapper ${leftAlign ? 'word-reveal-wrapper--left' : ''} ${className}`}
+      aria-label={text}
+    >
+      {words.map((word, i) => (
+        <span key={i} className="word-clip">
+          <span
+            className={`word-inner ${isVisible ? 'reveal' : ''}`}
+            style={{
+              animationDelay: isVisible ? `${baseDelay + i * stepDelay}s` : '0s',
+            }}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+};
 
 const AboutUs = () => {
   const [counts, setCounts] = useState({
@@ -17,8 +42,9 @@ const AboutUs = () => {
     trainers: 0,
     projects: 0
   });
-  
+
   const [hasAnimated, setHasAnimated] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
   const stats = [
@@ -35,7 +61,6 @@ const AboutUs = () => {
     { icon: Target, text: "Industry Focused", color: "#FFB800" }
   ];
 
-  // Leader data with profile images
   const leaders = [
     {
       id: 1,
@@ -63,13 +88,13 @@ const AboutUs = () => {
     }
   ];
 
-  // Counter animation function
+  // Counter animation
   const animateNumber = (start, end, duration, key) => {
     const stepTime = 20;
     const totalSteps = duration / stepTime;
     const increment = (end - start) / totalSteps;
     let current = start;
-    
+
     const timer = setInterval(() => {
       current += increment;
       if (current >= end) {
@@ -81,7 +106,6 @@ const AboutUs = () => {
     }, stepTime);
   };
 
-  // Start all animations
   const startAnimations = () => {
     if (!hasAnimated) {
       setHasAnimated(true);
@@ -92,100 +116,86 @@ const AboutUs = () => {
     }
   };
 
-  // Start animation when section comes into view
   useEffect(() => {
-    // Check if we're on mobile and trigger immediately if needed
-    const isMobile = window.innerWidth <= 768;
-    
-    // Fallback: start animation after a short delay on mobile
-    if (isMobile) {
-      const timer = setTimeout(() => {
-        startAnimations();
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-    
-    // Use Intersection Observer for desktop
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !hasAnimated) {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
           startAnimations();
+          observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "50px" } // Lower threshold and add margin
+      { threshold: 0.1, rootMargin: "50px" }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      if (sectionRef.current) observer.unobserve(sectionRef.current);
     };
   }, [hasAnimated]);
 
-  // Also trigger on scroll for mobile
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!hasAnimated && sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        const isVisible = rect.top < window.innerHeight - 100 && rect.bottom > 100;
-        if (isVisible) {
-          startAnimations();
-        }
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    // Trigger once on load
-    handleScroll();
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [hasAnimated]);
-
-  // Function to scroll to contact section
   const scrollToContact = () => {
     const contactSection = document.getElementById('contact');
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section className="about-us" id="about" ref={sectionRef}>
       <div className="about-container">
-        {/* Header */}
+
+        {/* ── Header ── */}
         <div className="about-header">
           <div className="about-badge">
             <span>✶ About Us</span>
           </div>
+
+          {/* "Welcome to Quriouz Mankey" — Prov Logic curtain reveal */}
           <h2 className="about-title">
-            Welcome to Quriouz Mankey
+            <WordReveal
+              text="Welcome to Quriouz Mankey"
+              isVisible={isVisible}
+              baseDelay={0}
+              stepDelay={0.12}
+            />
           </h2>
-          <p className="about-subtitle">
-            Bridging the gap between education and industry through hands-on training, internships, 
+
+          <p className={`about-subtitle ${isVisible ? 'animate' : ''}`}>
+            Bridging the gap between education and industry through hands-on training, internships,
             academic project support, and digital media services.
           </p>
         </div>
 
-        {/* Main Content - Full Width */}
-        <div className="about-content-full">
+        {/* ── Main Content ── */}
+        <div className={`about-content-full ${isVisible ? 'animate' : ''}`}>
           <div className="about-text-full">
-            <h3>Quriouz Mankey Pvt Ltd</h3>
-            <p>
-              Quriouz Mankey Pvt Ltd is a bootstrapped startup focused on bridging the gap between 
-              education and industry by providing hands-on training, internships, academic project 
-              support, and digital media services. Our goal is to equip students and professionals 
-              with real-world skills at an affordable cost, eliminating the need to relocate for 
+
+            {/* "Quriouz Mankey Pvt Ltd" — left-aligned curtain reveal */}
+            <h3>
+              <WordReveal
+                text="Quriouz Mankey Pvt Ltd"
+                isVisible={isVisible}
+                baseDelay={0.2}
+                stepDelay={0.1}
+                leftAlign
+              />
+            </h3>
+
+            <p className={`about-description ${isVisible ? 'animate' : ''}`}>
+              Quriouz Mankey Pvt Ltd is a bootstrapped startup focused on bridging the gap between
+              education and industry by providing hands-on training, internships, academic project
+              support, and digital media services. Our goal is to equip students and professionals
+              with real-world skills at an affordable cost, eliminating the need to relocate for
               quality education and career growth.
             </p>
-            
+
             {/* Company Highlights */}
             <div className="highlights-grid">
               {companyHighlights.map((highlight, index) => (
-                <div key={index} className="highlight-card">
+                <div
+                  key={index}
+                  className={`highlight-card ${isVisible ? 'animate' : ''}`}
+                  style={{ animationDelay: `${0.5 + index * 0.1}s` }}
+                >
                   <div className="highlight-icon" style={{ background: highlight.color }}>
                     <highlight.icon size={20} />
                   </div>
@@ -193,18 +203,21 @@ const AboutUs = () => {
                 </div>
               ))}
             </div>
-            
-            {/* Stats Grid with Animated Counters */}
+
+            {/* Stats Grid */}
             <div className="stats-grid">
               {stats.map((stat, index) => (
-                <div key={index} className="stat-card-about">
+                <div
+                  key={index}
+                  className={`stat-card-about ${isVisible ? 'animate' : ''}`}
+                  style={{ animationDelay: `${0.8 + index * 0.1}s` }}
+                >
                   <div className="stat-icon-wrapper" style={{ background: stat.color }}>
                     <stat.icon size={24} />
                   </div>
                   <div>
                     <div className="stat-value-about">
-                      {counts[stat.key]}
-                      {stat.suffix}
+                      {counts[stat.key]}{stat.suffix}
                     </div>
                     <div className="stat-label-about">{stat.label}</div>
                   </div>
@@ -214,20 +227,36 @@ const AboutUs = () => {
           </div>
         </div>
 
-        {/* Leadership Section - Three Cards with Images */}
+        {/* ── Leadership Section ── */}
         <div className="leadership-section">
           <div className="leadership-header">
-            <h3>Meet Our Leadership</h3>
-            <p>The visionaries driving Quriouz Mankey forward</p>
+
+            {/* "Meet Our Leadership" — centered curtain reveal */}
+            <h3>
+              <WordReveal
+                text="Meet Our Leadership Team"
+                isVisible={isVisible}
+                baseDelay={0.3}
+                stepDelay={0.12}
+              />
+            </h3>
+
+            <p className={`leadership-subtitle ${isVisible ? 'animate' : ''}`}>
+              The visionaries driving Quriouz Mankey forward
+            </p>
           </div>
-          
-          <div className="leaders-grid three-cards">
-            {leaders.map((leader) => (
-              <div key={leader.id} className="leader-card">
+
+          <div className="leaders-grid">
+            {leaders.map((leader, index) => (
+              <div
+                key={leader.id}
+                className={`leader-card ${isVisible ? 'animate' : ''}`}
+                style={{ animationDelay: `${0.6 + index * 0.15}s` }}
+              >
                 <div className="leader-image">
                   {leader.image ? (
-                    <img 
-                      src={leader.image} 
+                    <img
+                      src={leader.image}
                       alt={leader.name}
                       className="leader-photo"
                       onError={(e) => {
@@ -244,9 +273,9 @@ const AboutUs = () => {
                 <p className="leader-role">{leader.role}</p>
                 <p className="leader-bio">{leader.bio}</p>
                 <div className="leader-social">
-                  <a 
-                    href="https://www.linkedin.com/company/quriouzmankey-connect/posts/?feedView=all" 
-                    target="_blank" 
+                  <a
+                    href="https://www.linkedin.com/company/quriouzmankey-connect/posts/?feedView=all"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="social-link"
                   >
@@ -258,8 +287,8 @@ const AboutUs = () => {
           </div>
         </div>
 
-        {/* CTA Section */}
-        <div className="about-cta">
+        {/* ── CTA Section ── */}
+        <div className={`about-cta ${isVisible ? 'animate' : ''}`}>
           <div className="cta-content">
             <h3>Ready to Start Your Journey?</h3>
             <p>Join thousands of students who have transformed their careers with us</p>
@@ -268,6 +297,7 @@ const AboutUs = () => {
             </button>
           </div>
         </div>
+
       </div>
     </section>
   );

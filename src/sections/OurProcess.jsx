@@ -1,6 +1,28 @@
 import { useRef, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './OurProcess.css';
+
+/* ──────────────────────────────────────────────
+   WordReveal — Prov Logic style per-word curtain
+   Each word clips up from below into view
+   ────────────────────────────────────────────── */
+const WordReveal = ({ text, isVisible, baseDelay = 0, stepDelay = 0.1, className = '' }) => {
+  const words = text.split(' ');
+  return (
+    <span className={`word-reveal-wrapper ${className}`} aria-label={text}>
+      {words.map((word, i) => (
+        <span key={i} className="word-clip">
+          <span
+            className={`word-inner ${isVisible ? 'reveal' : ''}`}
+            style={{ animationDelay: isVisible ? `${baseDelay + i * stepDelay}s` : '0s' }}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+};
 
 const steps = [
   {
@@ -55,14 +77,34 @@ const steps = [
   },
 ];
 
-const CARD_WIDTH = 280; // Width of each card including gap
+const CARD_WIDTH = 280;
 
 export default function OurProcess() {
+  const [isVisible, setIsVisible] = useState(false);
   const scrollContainerRef = useRef(null);
   const [isHovering, setIsHovering] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showLeft, setShowLeft] = useState(false);
   const [showRight, setShowRight] = useState(true);
+  const sectionRef = useRef(null);
+
+  // Full heading text for animation
+  const headingText = "Your Journey to Success";
+
+  // Section visibility — triggers heading animation
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: '50px' }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   // Auto-scroll effect - smooth card-by-card
   useEffect(() => {
@@ -73,7 +115,6 @@ export default function OurProcess() {
         if (scrollContainerRef.current) {
           const { scrollLeft, scrollWidth, clientWidth } = scrollContainerRef.current;
           
-          // If reached the end, reset to beginning
           if (scrollLeft + clientWidth >= scrollWidth - 50) {
             scrollContainerRef.current.scrollTo({ left: 0, behavior: 'smooth' });
             setCurrentIndex(0);
@@ -83,7 +124,7 @@ export default function OurProcess() {
             setCurrentIndex(Math.floor(nextScroll / CARD_WIDTH));
           }
         }
-      }, 3500); // 3.5 seconds per card
+      }, 3500);
     }
     
     return () => clearInterval(interval);
@@ -122,7 +163,7 @@ export default function OurProcess() {
   };
 
   return (
-    <section className="our-process" id="process">
+    <section className="our-process" id="process" ref={sectionRef}>
       <div className="process-container">
         {/* Header */}
         <div className="process-header">
@@ -132,9 +173,15 @@ export default function OurProcess() {
             <span className="badge-pulse" />
           </div>
           <h2 className="process-title">
-            Your Journey to <em>Success</em>
+            <WordReveal
+              text={headingText}
+              isVisible={isVisible}
+              baseDelay={0}
+              stepDelay={0.1}
+              className="process-title-darkblue"
+            />
           </h2>
-          <p className="process-subtitle">
+          <p className={`process-subtitle ${isVisible ? 'subtitle-visible' : ''}`}>
             A structured pathway designed to transform you into an industry-ready professional
           </p>
         </div>
@@ -192,15 +239,6 @@ export default function OurProcess() {
               />
             ))}
           </div>
-
-          {/* <button
-            className="pause-btn"
-            onClick={() => setIsHovering(!isHovering)}
-            aria-label={isHovering ? 'Resume' : 'Pause'}
-          >
-            {isHovering ? <Play size={14} /> : <Pause size={14} />}
-            <span>{isHovering ? 'Resume' : 'Pause'}</span>
-          </button> */}
         </div>
 
         <p className="swipe-hint">← Swipe to explore →</p>
