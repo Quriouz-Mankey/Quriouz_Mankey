@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, GraduationCap, Mail, Phone } from 'lucide-react';
+import { Menu, X, Mail, Phone, Megaphone, Clock } from 'lucide-react';
 import './Navbar.css';
 import CareersModal from './CareersModal';
 
@@ -57,10 +57,14 @@ const Navbar = () => {
             <div className="announcement-inline">
               <div className="announcement-track-inline">
                 <span className="announcement-text-inline">
-                  🎓 Quriouz Mankey launches a new batch of Python Full Stack Development with Machine Learning starting  4th May 2026 : Enroll Now  Limitied Seats only!
+                  <Megaphone size={14} className="announcement-megaphone-icon" />
+                  New batch for Python Full Stack Development with Machine Learning starting 4th May 2026 : Enroll Now Limited Seats only!
+                  <Clock size={14} className="announcement-clock-icon" />
                 </span>
                 <span className="announcement-text-inline">
-                  🎓 Quriouz Mankey launches a new batch of Python Full Stack Development with Machine Learning starting 4th May 2026 : Enroll Now  Limitied Seats only!
+                  <Megaphone size={14} className="announcement-megaphone-icon" />
+                  New batch for Python Full Stack with Machine Learning starting 4th May 2026 : Enroll Now Limited Seats only!
+                  <Clock size={14} className="announcement-clock-icon" />
                 </span>
               </div>
             </div>
@@ -100,7 +104,7 @@ const Navbar = () => {
                   }}
                 />
               ) : (
-                <GraduationCap size={28} color="#0066FF" />
+                <Megaphone size={28} color="#073068" />
               )}
               <span className="logo-text">Quriouz Mankey</span>
             </div>

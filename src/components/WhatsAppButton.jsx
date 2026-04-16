@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
 /* ─────────────────────────────────────────────
-   COURSES
+   COURSES (same as before - unchanged)
 ───────────────────────────────────────────── */
 const COURSES = [
   { id: "python",  name: "Python Full Stack with Machine Learning", dur: "4–6 months", tag: "Most Popular" },
@@ -46,7 +46,7 @@ const COURSE_DETAILS = {
 };
 
 /* ─────────────────────────────────────────────
-   CONVERSATION FLOWS
+   CONVERSATION FLOWS (same as before - unchanged)
 ───────────────────────────────────────────── */
 const FLOWS = {
   switch: [
@@ -144,11 +144,12 @@ export default function ChatbotWidget() {
   const [opts,    setOpts]    = useState([]);
   const [typing,  setTyping]  = useState(false);
   const [input,   setInput]   = useState("");
-  const [phase,   setPhase]   = useState("ask_name");   // ask_name | main_menu | flow | courses_list | course_detail | final
+  const [phase,   setPhase]   = useState("ask_name");
   const [flowKey, setFlowKey] = useState(null);
   const [stepIdx, setStepIdx] = useState(0);
-  const [userName,setUserName]= useState("");            // stored once, used everywhere
+  const [userName,setUserName]= useState("");
   const [started, setStarted] = useState(false);
+  const [openCount, setOpenCount] = useState(0); // Track number of times bot opened
   const bodyRef = useRef(null);
 
   /* scroll to bottom */
@@ -156,15 +157,39 @@ export default function ChatbotWidget() {
     if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
   }, [msgs, typing, opts]);
 
-  /* auto-open after 4 s */
+  /* FIRST OPEN: after 3 seconds on page load */
   useEffect(() => {
-    const t = setTimeout(() => { if (!started) setBotOpen(true); }, 4000);
-    return () => clearTimeout(t);
-  }, [started]);
+    const firstTimer = setTimeout(() => {
+      if (!started && openCount === 0) {
+        setBotOpen(true);
+        setOpenCount(1);
+      }
+    }, 3000);
+    return () => clearTimeout(firstTimer);
+  }, [started, openCount]);
 
-  /* first open → greeting */
+  /* REPEAT OPEN: every 15 seconds, max 3 times total */
   useEffect(() => {
-    if (botOpen && !started) { setStarted(true); setTimeout(startChat, 400); }
+    if (!started) return;
+    if (openCount >= 3) return; // Stop after 3 appearances
+    
+    const interval = setInterval(() => {
+      // Only open if bot is not already open and under max count
+      if (!botOpen && openCount < 3) {
+        setBotOpen(true);
+        setOpenCount(prev => prev + 1);
+      }
+    }, 15000); // Every 15 seconds
+    
+    return () => clearInterval(interval);
+  }, [started, botOpen, openCount]);
+
+  /* when bot opens for the first time → start chat */
+  useEffect(() => {
+    if (botOpen && !started) { 
+      setStarted(true); 
+      setTimeout(startChat, 400); 
+    }
   }, [botOpen]); // eslint-disable-line
 
   /* ── push helpers ── */
@@ -320,7 +345,7 @@ export default function ChatbotWidget() {
 
     /* collect name — only once */
     if (phase === "ask_name") {
-      const name = txt.split(" ")[0];           // take first word as name
+      const name = txt.split(" ")[0];
       setUserName(name);
       setTimeout(() => showMainMenu(name), 120);
       return;
@@ -347,7 +372,7 @@ export default function ChatbotWidget() {
   const toggleWa  = () => { setWaOpen(v => !v);  setBotOpen(false); };
 
   /* ─────────────────────────────────────────
-     RENDER
+     RENDER (same as before - unchanged)
   ───────────────────────────────────────── */
   return (
     <>
@@ -519,7 +544,7 @@ export default function ChatbotWidget() {
 }
 
 /* ─────────────────────────────────────────────
-   STYLES
+   STYLES (same as before - unchanged)
 ───────────────────────────────────────────── */
 const S = {
   root: {
@@ -530,13 +555,13 @@ const S = {
 
   /* Panel */
   panel: {
-    width:370, maxWidth:"calc(100vw - 52px)",
+    width:330, maxWidth:"calc(100vw - 52px)",
     background:"#fff", borderRadius:20,
     boxShadow:"0 16px 48px rgba(26,115,232,0.17),0 2px 8px rgba(0,0,0,0.06)",
     display:"flex", flexDirection:"column",
     border:"1.5px solid #dde8fb",
     animation:"qmUp 0.28s ease-out",
-    maxHeight:"75vh", overflow:"hidden",
+    maxHeight:"70vh", overflow:"hidden",
   },
 
   /* Header */

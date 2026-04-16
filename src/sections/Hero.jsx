@@ -10,6 +10,12 @@ const Hero = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const [showVideoPopup, setShowVideoPopup] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
+
+  // Poster popup state
+  const [showPoster, setShowPoster] = useState(false);
+  const [posterDismissed, setPosterDismissed] = useState(false);
+  const [posterAppearanceCount, setPosterAppearanceCount] = useState(0); // Track how many times poster appeared
+
   const words = ["Innovate", "Learn", "Grow", "Succeed"];
 
   // Google Drive video link for Python demo
@@ -21,12 +27,13 @@ const Hero = () => {
   const PYTHON_VIDEO_ID = '1smmGh8xSxIP7Btrespe4PSfWpwExmJPP';
   const pythonVideoUrl = getGoogleDriveEmbedUrl(PYTHON_VIDEO_ID);
 
-  // Course list for dropdown - Only Python course with Google Drive video
+  // Course list for dropdown
   const courses = [
     { name: "Python Full Stack With ML", videoUrl: pythonVideoUrl, isExternal: true },
     { name: "VLSI Design & Verification", videoUrl: "", isExternal: false, comingSoon: true },
   ];
-  
+
+  // Animated word cycling
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentWord((prev) => (prev + 1) % words.length);
@@ -44,6 +51,43 @@ const Hero = () => {
     document.addEventListener('click', handleClickOutside);
     return () => document.removeEventListener('click', handleClickOutside);
   }, [showDropdown]);
+
+  // Poster: show after 3 seconds on first load (first appearance)
+  useEffect(() => {
+    const firstTimer = setTimeout(() => {
+      if (!posterDismissed && posterAppearanceCount === 0) {
+        setShowPoster(true);
+        setPosterAppearanceCount(1);
+      }
+    }, 3000);
+    return () => clearTimeout(firstTimer);
+  }, [posterDismissed, posterAppearanceCount]);
+
+  // Poster: repeat every 15 seconds, max 2 more times (total 3 appearances)
+  useEffect(() => {
+    if (posterDismissed) return;
+    if (posterAppearanceCount >= 3) return; // Stop after 3 appearances
+    
+    const repeatTimer = setInterval(() => {
+      if (!posterDismissed && posterAppearanceCount < 3) {
+        setShowPoster(true);
+        setPosterAppearanceCount(prev => prev + 1);
+      }
+    }, 15000); // Every 15 seconds
+    
+    return () => clearInterval(repeatTimer);
+  }, [posterDismissed, posterAppearanceCount]);
+
+  // Close poster (temporary - will reappear if under max count)
+  const closePoster = () => {
+    setShowPoster(false);
+  };
+
+  // Dismiss forever - won't appear again
+  const dismissPosterForever = () => {
+    setShowPoster(false);
+    setPosterDismissed(true);
+  };
 
   const features = [
     { icon: Code, text: "Hands-on Coding", color: "#0066FF" },
@@ -83,10 +127,10 @@ const Hero = () => {
     <section className="hero">
       {/* Video Background */}
       <div className="hero-video-background">
-        <video 
-          autoPlay 
-          loop 
-          muted 
+        <video
+          autoPlay
+          loop
+          muted
           playsInline
           className="hero-video"
         >
@@ -95,14 +139,14 @@ const Hero = () => {
         </video>
         <div className="hero-overlay-light"></div>
       </div>
-      
+
       <div className="hero-container">
         <div className="hero-content">
           <div className="floating-badge">
             <Rocket size={18} />
             <span>🚀 Launch Your Tech Career</span>
           </div>
-          
+
           <h1 className="hero-title">
             <span className="title-line">Transform Your</span>
             <div className="animated-word-container">
@@ -113,7 +157,7 @@ const Hero = () => {
               </span>
             </div>
           </h1>
-          
+
           <p className="hero-description">
             Join India's fastest-growing tech community. Master in-demand skills like{' '}
             <span className="highlight">Python Full Stack</span>
@@ -123,7 +167,7 @@ const Hero = () => {
             <span className="highlight">VLSI</span>
             {' '}with real-world projects and expert mentorship.
           </p>
-          
+
           <div className="hero-buttons">
             {/* Dropdown Container */}
             <div className="dropdown-container">
@@ -136,8 +180,8 @@ const Hero = () => {
                     <span>Choose a Course</span>
                   </div>
                   {courses.map((course, index) => (
-                    <div 
-                      key={index} 
+                    <div
+                      key={index}
                       className={`dropdown-item ${course.comingSoon ? 'coming-soon' : ''}`}
                       onClick={() => handleCourseSelect(course)}
                     >
@@ -155,7 +199,7 @@ const Hero = () => {
               Free Career Guidance <ArrowRight size={18} />
             </button>
           </div>
-          
+
           <div className="features-strip">
             {features.map((feature, index) => (
               <div key={index} className="feature-chip">
@@ -164,7 +208,7 @@ const Hero = () => {
               </div>
             ))}
           </div>
-          
+
           <div className="hero-stats">
             <div className="stat-card">
               <div className="stat-icon">👥</div>
@@ -225,6 +269,22 @@ const Hero = () => {
                 </video>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Batch Poster Popup - Appears 1st time after 3s, then max 2 more times every 15s (total 3 times) */}
+      {showPoster && (
+        <div className="poster-overlay">
+          <div className="poster-container">
+            <button className="poster-close-btn" onClick={closePoster} title="Close">
+              <X size={16} />
+            </button>
+            <img
+              src="/src/assets/batch.png"
+              alt="New Batch Announcement"
+              className="poster-image"
+            />
           </div>
         </div>
       )}

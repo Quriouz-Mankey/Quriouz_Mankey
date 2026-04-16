@@ -61,7 +61,7 @@ const Testimonials = () => {
     },
     {
       name: "Ganesh",
-     role: "VLSI RISC-V Internship at MicroChip",
+     role: "VLSI RISC-V Internship at MosChip Technologies",
       text: "A fantastic experience that really boosted my career. The mentors are very supportive, and the placement help is impressive. Definitely recommend Quriouz Mankey!",
      rating: 5,
       image: saiSriImg,
