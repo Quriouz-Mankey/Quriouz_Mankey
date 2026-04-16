@@ -4,6 +4,8 @@ import './Hero.css';
 
 // Import your background video
 import heroVideo from '../assets/QM.mp4';
+// Import batch poster image - FIX FOR PRODUCTION
+import batchPoster from '../assets/batch.png';
 
 const Hero = () => {
   const [currentWord, setCurrentWord] = useState(0);
@@ -281,7 +283,7 @@ const Hero = () => {
               <X size={16} />
             </button>
             <img
-              src="/src/assets/batch.png"
+              src={batchPoster}
               alt="New Batch Announcement"
               className="poster-image"
             />
