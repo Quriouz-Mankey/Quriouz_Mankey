@@ -57,14 +57,12 @@ const Navbar = () => {
             <div className="announcement-inline">
               <div className="announcement-track-inline">
                 <span className="announcement-text-inline">
-                  <Megaphone size={14} className="announcement-megaphone-icon" />
-                  New batch for Python Full Stack Development with Machine Learning starting 4th May 2026 : Enroll Now Limited Seats only!
-                  <Clock size={14} className="announcement-clock-icon" />
+                  {/* <Megaphone size={14} className="announcement-megaphone-icon" /> */}
+                  {/* <Clock size={14} className="announcement-clock-icon" /> */}
                 </span>
                 <span className="announcement-text-inline">
-                  <Megaphone size={14} className="announcement-megaphone-icon" />
-                  New batch for Python Full Stack with Machine Learning starting 4th May 2026 : Enroll Now Limited Seats only!
-                  <Clock size={14} className="announcement-clock-icon" />
+                  {/* <Megaphone size={14} className="announcement-megaphone-icon" /> */}
+                  {/* <Clock size={14} className="announcement-clock-icon" /> */}
                 </span>
               </div>
             </div>

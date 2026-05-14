@@ -1,8 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 
-/* ─────────────────────────────────────────────
-   COURSES (same as before - unchanged)
-───────────────────────────────────────────── */
+
 const COURSES = [
   { id: "python",  name: "Python Full Stack with Machine Learning", dur: "4–6 months", tag: "Most Popular" },
   { id: "java",    name: "Java Full Stack Development",             dur: "4–5 months", tag: "High Demand"  },
@@ -45,9 +43,8 @@ const COURSE_DETAILS = {
   },
 };
 
-/* ─────────────────────────────────────────────
-   CONVERSATION FLOWS (same as before - unchanged)
-───────────────────────────────────────────── */
+  //  CONVERSATION FLOWS (same as before - unchanged)
+
 const FLOWS = {
   switch: [
     { bot: (n) => `Got it, ${n}! Switching careers is a bold and smart move.\n\nQ1: What is your current background?`, opts: ["IT / Software background", "Non-IT / Core Engineering (Mech, Civil…)", "Commerce / Arts / Science", "Working professional in a different field"] },
@@ -79,9 +76,8 @@ const FLOWS = {
   ],
 };
 
-/* ─────────────────────────────────────────────
-   TIME-BASED GREETING
-───────────────────────────────────────────── */
+  //  TIME-BASED GREETING
+  
 function getTimeGreeting() {
   const h = new Date().getHours();
   if (h >= 5  && h < 12) return "Good Morning! Have a great day ahead.";
