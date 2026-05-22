@@ -13,11 +13,10 @@ const Hero = () => {
   const [showVideoPopup, setShowVideoPopup] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState(null);
 
-  // ========== POSTER POPUP - COMMENTED OUT ==========
-  // const [showPoster, setShowPoster] = useState(false);
-  // const [posterDismissed, setPosterDismissed] = useState(false);
-  // const [posterAppearanceCount, setPosterAppearanceCount] = useState(0); // Track how many times poster appeared
-  // ==================================================
+  // Poster popup state
+  const [showPoster, setShowPoster] = useState(false);
+  const [posterDismissed, setPosterDismissed] = useState(false);
+  const [posterAppearanceCount, setPosterAppearanceCount] = useState(0); // Track how many times poster appeared
 
   const words = ["Innovate", "Learn", "Grow", "Succeed"];
 
@@ -55,44 +54,42 @@ const Hero = () => {
     return () => document.removeEventListener('click', handleClickOutside);
   }, [showDropdown]);
 
-  // ========== POSTER TIMERS - COMMENTED OUT ==========
-  // // Poster: show after 3 seconds on first load (first appearance)
-  // useEffect(() => {
-  //   const firstTimer = setTimeout(() => {
-  //     if (!posterDismissed && posterAppearanceCount === 0) {
-  //       setShowPoster(true);
-  //       setPosterAppearanceCount(1);
-  //     }
-  //   }, 3000);
-  //   return () => clearTimeout(firstTimer);
-  // }, [posterDismissed, posterAppearanceCount]);
+  // Poster: show after 3 seconds on first load (first appearance)
+  useEffect(() => {
+    const firstTimer = setTimeout(() => {
+      if (!posterDismissed && posterAppearanceCount === 0) {
+        setShowPoster(true);
+        setPosterAppearanceCount(1);
+      }
+    }, 3000);
+    return () => clearTimeout(firstTimer);
+  }, [posterDismissed, posterAppearanceCount]);
 
-  // // Poster: repeat every 15 seconds, max 2 more times (total 3 appearances)
-  // useEffect(() => {
-  //   if (posterDismissed) return;
-  //   if (posterAppearanceCount >= 3) return; // Stop after 3 appearances
-  //   
-  //   const repeatTimer = setInterval(() => {
-  //     if (!posterDismissed && posterAppearanceCount < 3) {
-  //       setShowPoster(true);
-  //       setPosterAppearanceCount(prev => prev + 1);
-  //     }
-  //   }, 15000); // Every 15 seconds
-  //   
-  //   return () => clearInterval(repeatTimer);
-  // }, [posterDismissed, posterAppearanceCount]);
+  // Poster: repeat every 15 seconds, max 2 more times (total 3 appearances)
+  useEffect(() => {
+    if (posterDismissed) return;
+    if (posterAppearanceCount >= 3) return; // Stop after 3 appearances
+    
+    const repeatTimer = setInterval(() => {
+      if (!posterDismissed && posterAppearanceCount < 3) {
+        setShowPoster(true);
+        setPosterAppearanceCount(prev => prev + 1);
+      }
+    }, 15000); // Every 15 seconds
+    
+    return () => clearInterval(repeatTimer);
+  }, [posterDismissed, posterAppearanceCount]);
 
-  // // Close poster (temporary - will reappear if under max count)
-  // const closePoster = () => {
-  //   setShowPoster(false);
-  // };
+  // Close poster (temporary - will reappear if under max count)
+  const closePoster = () => {
+    setShowPoster(false);
+  };
 
-  // // Dismiss forever - won't appear again
-  // const dismissPosterForever = () => {
-  //   setShowPoster(false);
-  //   setPosterDismissed(true);
-  // };
-  // ==================================================
+  // Dismiss forever - won't appear again
+  const dismissPosterForever = () => {
+    setShowPoster(false);
+    setPosterDismissed(true);
+  };
 
   const features = [
     { icon: Code, text: "Hands-on Coding", color: "#0066FF" },
@@ -278,8 +275,8 @@ const Hero = () => {
         </div>
       )}
 
-      {/* ========== BATCH POSTER POPUP - COMMENTED OUT ========== */}
-      {/* {showPoster && (
+      {/* Batch Poster Popup - Appears 1st time after 3s, then max 2 more times every 15s (total 3 times) */}
+      {showPoster && (
         <div className="poster-overlay">
           <div className="poster-container">
             <button className="poster-close-btn" onClick={closePoster} title="Close">
@@ -292,8 +289,7 @@ const Hero = () => {
             />
           </div>
         </div>
-      )} */}
-      {/* ======================================================= */}
+      )}
     </section>
   );
 };

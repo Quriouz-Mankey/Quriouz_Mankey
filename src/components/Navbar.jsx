@@ -58,11 +58,12 @@ const Navbar = () => {
               <div className="announcement-track-inline">
                 <span className="announcement-text-inline">
                   {/* <Megaphone size={14} className="announcement-megaphone-icon" /> */}
-                  {/* <Clock size={14} className="announcement-clock-icon" /> */}
+                   {/* <Clock size={14} className="announcement-clock-icon" />   */}
+                  📢 Enroll Now for the New VLSI Batch Starting on June 15th – Limited Seats Available!<Clock size={14} className="announcement-clock-icon" />
+
                 </span>
                 <span className="announcement-text-inline">
                   {/* <Megaphone size={14} className="announcement-megaphone-icon" /> */}
-                  {/* <Clock size={14} className="announcement-clock-icon" /> */}
                 </span>
               </div>
             </div>
