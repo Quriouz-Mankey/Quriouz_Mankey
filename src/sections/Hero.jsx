@@ -29,10 +29,14 @@ const Hero = () => {
   const PYTHON_VIDEO_ID = '1smmGh8xSxIP7Btrespe4PSfWpwExmJPP';
   const pythonVideoUrl = getGoogleDriveEmbedUrl(PYTHON_VIDEO_ID);
 
-  // Course list for dropdown
+  // VLSI demo video - Google Drive file ID (NEW)
+  const VLSI_VIDEO_ID = '1t79ylKysf2JN4S4JRdj7A-SgzWk3ELrx';
+  const vlsiVideoUrl = getGoogleDriveEmbedUrl(VLSI_VIDEO_ID);
+
+  // Course list for dropdown - UPDATED (VLSI coming soon removed)
   const courses = [
     { name: "Python Full Stack With ML", videoUrl: pythonVideoUrl, isExternal: true },
-    { name: "VLSI Design & Verification", videoUrl: "", isExternal: false, comingSoon: true },
+    { name: "VLSI Design & Verification", videoUrl: vlsiVideoUrl, isExternal: true },
   ];
 
   // Animated word cycling
@@ -111,10 +115,7 @@ const Hero = () => {
   };
 
   const handleCourseSelect = (course) => {
-    if (course.comingSoon) {
-      alert('📹 This course demo is coming soon! Stay tuned for updates.');
-      return;
-    }
+    // No more coming soon check since both courses have videos
     setSelectedCourse(course);
     setShowVideoPopup(true);
     setShowDropdown(false);
@@ -184,13 +185,10 @@ const Hero = () => {
                   {courses.map((course, index) => (
                     <div
                       key={index}
-                      className={`dropdown-item ${course.comingSoon ? 'coming-soon' : ''}`}
+                      className="dropdown-item"
                       onClick={() => handleCourseSelect(course)}
                     >
-                      <span className="course-name">
-                        {course.name}
-                        {course.comingSoon && <span className="coming-soon-badge">(Coming Soon)</span>}
-                      </span>
+                      <span className="course-name">{course.name}</span>
                       <Play size={14} className="play-icon" />
                     </div>
                   ))}
