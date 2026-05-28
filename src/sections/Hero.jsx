@@ -16,7 +16,7 @@ const Hero = () => {
   // Poster popup state
   const [showPoster, setShowPoster] = useState(false);
   const [posterDismissed, setPosterDismissed] = useState(false);
-  const [posterAppearanceCount, setPosterAppearanceCount] = useState(0); // Track how many times poster appeared
+  const [posterAppearanceCount, setPosterAppearanceCount] = useState(0);
 
   const words = ["Innovate", "Learn", "Grow", "Succeed"];
 
@@ -29,15 +29,25 @@ const Hero = () => {
   const PYTHON_VIDEO_ID = '1smmGh8xSxIP7Btrespe4PSfWpwExmJPP';
   const pythonVideoUrl = getGoogleDriveEmbedUrl(PYTHON_VIDEO_ID);
 
-  // VLSI demo video - Google Drive file ID (NEW)
+  // VLSI demo video - Google Drive file ID
   const VLSI_VIDEO_ID = '1t79ylKysf2JN4S4JRdj7A-SgzWk3ELrx';
   const vlsiVideoUrl = getGoogleDriveEmbedUrl(VLSI_VIDEO_ID);
 
-  // Course list for dropdown - UPDATED (VLSI coming soon removed)
+  // Course list for dropdown
   const courses = [
     { name: "Python Full Stack With ML", videoUrl: pythonVideoUrl, isExternal: true },
     { name: "VLSI Design & Verification", videoUrl: vlsiVideoUrl, isExternal: true },
   ];
+
+  // ========== AUTO-OPEN DROPDOWN ON EVERY REFRESH ==========
+  useEffect(() => {
+    // Open dropdown automatically after 1 second on every page load/refresh
+    const timer = setTimeout(() => {
+      setShowDropdown(true);
+    }, 1000);
+    
+    return () => clearTimeout(timer);
+  }, []); // Empty dependency array - runs on every mount (including refreshes)
 
   // Animated word cycling
   useEffect(() => {
@@ -72,14 +82,14 @@ const Hero = () => {
   // Poster: repeat every 15 seconds, max 2 more times (total 3 appearances)
   useEffect(() => {
     if (posterDismissed) return;
-    if (posterAppearanceCount >= 3) return; // Stop after 3 appearances
+    if (posterAppearanceCount >= 3) return;
     
     const repeatTimer = setInterval(() => {
       if (!posterDismissed && posterAppearanceCount < 3) {
         setShowPoster(true);
         setPosterAppearanceCount(prev => prev + 1);
       }
-    }, 15000); // Every 15 seconds
+    }, 15000);
     
     return () => clearInterval(repeatTimer);
   }, [posterDismissed, posterAppearanceCount]);
@@ -87,12 +97,6 @@ const Hero = () => {
   // Close poster (temporary - will reappear if under max count)
   const closePoster = () => {
     setShowPoster(false);
-  };
-
-  // Dismiss forever - won't appear again
-  const dismissPosterForever = () => {
-    setShowPoster(false);
-    setPosterDismissed(true);
   };
 
   const features = [
@@ -115,7 +119,6 @@ const Hero = () => {
   };
 
   const handleCourseSelect = (course) => {
-    // No more coming soon check since both courses have videos
     setSelectedCourse(course);
     setShowVideoPopup(true);
     setShowDropdown(false);
@@ -273,7 +276,7 @@ const Hero = () => {
         </div>
       )}
 
-      {/* Batch Poster Popup - Appears 1st time after 3s, then max 2 more times every 15s (total 3 times) */}
+      {/* Batch Poster Popup */}
       {showPoster && (
         <div className="poster-overlay">
           <div className="poster-container">
